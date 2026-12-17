@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="">
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,25 +21,36 @@
     <meta name="keywords" content="junk removal Maryland, debris hauling Maryland, furniture removal Maryland">
   </head>
   <body> 
-    <script src="js/header.js" defer></script> 
-    <!-- <script src="js/main.js"></script> -->
-    <main class="container">
-      <section class = "hero section">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="one-page-header">
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#home" class="one-page-brand">
+          <img src="assets/images/nobg_SSH_Logo_Light.png" alt="Stuff Happens Hauling home" class="logo">
+        </a>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main class="container" id="main">
+      <section class="hero section" id="home">
         <div class="hero_content">
-          <h2 class="main_title"> When Stuff Happens, We Haul It Away</h2>
+          <h1 class="main_title">When Stuff Happens, We Haul It Away</h1>
           <p class="main_subtitle"> Fast, affordable junk removal and hauling services across Montgomery and Anne Arundel County</p>
           <div class="hero_actions">
-           <a class="btn btn-primary" href="contact.html"> Get a Free Quote</a>
-            <a class="btn btn-secondary" href="contact.html"> Contact Us</a>
+           <a class="btn btn-primary" href="#contact"> Get a Free Quote</a>
+            <a class="btn btn-secondary" href="#contact"> Contact Us</a>
           </div>
 
           <p class="hero__trust small">Upfront pricing • Fast response • Locally owned</p>
         </div>
 
-        <!-- </section> -->
         <div class="hero__media card">
           <div class="hero__placeholder">
-            <p class="hero-text">Reliable removal and hauling services you can count on.
+            <p class="hero-text">Reliable removal and hauling services you can count on.</p>
               <div class="hero-image">
                 <img src="assets/images/IMG_04.jpg" alt="Stuff Happens Hauling Truck">
               </div>
@@ -73,8 +84,8 @@
           </div>
       </section>
 
-      <section class="section">
-        <h2> What We Haul</h2>
+      <section class="section" id="services">
+        <h2>What We Haul</h2>
         <div class="grid grid--3">
           <div class="card">
             <h3> Junk & Debris</h3>
@@ -90,15 +101,7 @@
           </div>
       </section>
 
-      <section class="section final-cta card">
-        <div class="final-cta-inner">
-          <h2>Need it gone quick?</h2>
-          <p>Send a quick message and we'll respond with availability and pricing.</p>
-          <a class="btn btn-primary" href="contact.html"> Request a Quote</a>
-        </div>
-      </section>
-
-      <section class="section about-us">
+      <section class="section about-us" id="about">
         <div class="about-us__grid">
             <div class="about-us__text">
               <h2>About Stuff Happens Hauling LLC</h2>  
@@ -127,9 +130,96 @@
             </div>
         </div>
       </section>
+      <section class="section final-cta card">
+        <div class="final-cta-inner">
+          <h2>Need it gone quick?</h2>
+          <p>Send a quick message and we'll respond with availability and pricing.</p>
+          <a class="btn btn-primary" href="#contact"> Request a Quote</a>
+        </div>
+      </section>
+
+      <section id="contact" class="section" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Contact</h2>
+        <p class="small">Choose a topic and send us a message — we respond quickly.</p>
+        <div class="contact-layout">
+          <section class="card">
+            <form id="contact-form">
+              <h3>Send us a message</h3>
+              <label for="name">Name:</label>
+              <input type="text" id="name" name="name" placeholder="Your full name" required />
+
+              <label for="email">Email:</label>
+              <input type="email" id="email" name="email" placeholder="Your email address" required />
+              <label for="phone">Phone (optional):</label>
+              <input type="tel" id="phone" name="phone" placeholder="(123) 456-7890" />
+
+              <label for="topic">Topic:</label>
+              <select name="topic" id="topic" required>
+                <option value="quote">Get a Quote</option>
+                <option value="general">General Inquiry</option>
+                <option value="billing">Billing</option>
+              </select>
+
+              <label for="message">Message:</label>
+              <textarea id="message" name="message" placeholder="Please describe the service you need. Include details like location, type of items, quantity, and any time constraints. The more details you provide, the more accurate our quote will be!"></textarea>
+
+              <label for="photos">Photos (optional):</label>
+              <input type="file" id="photos" name="photos" accept="image/*" multiple />
+              <p class="file-upload-note">Add photos to help us provide a more accurate quote (max 5 images, 10MB total)</p>
+
+              <!-- These get filled by JS -->
+              <input type="hidden" name="_subject" id="subjectField" />
+              <!-- <input type="hidden" name="_replyto" id="replyToField"> -->
+
+              <!-- Honeypot -->
+              <input
+                type="text"
+                name="_gotcha"
+                style="display: none"
+                tabindex="-1"
+                autocomplete="off"
+              />
+              <button class="btn btn-primary" type="submit">Send</button>
+              <p id="form-status" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <aside class="card">
+            <h3> Direct Email </h3>
+            <p><strong>General:</strong> <a href="mailto:info@stuffhappenshauling.com?subject=[General]">info@stuffhappenshauling.com</a></p>
+            <p><strong>Billing:</strong> <a href="mailto:billing@stuffhappenshauling.com?subject=[Billing]">billing@stuffhappenshauling.com</a></p>
+
+            <hr class="divider" />
+
+            <p class="small">Whenever possible, we donate or resell usable items so they can find a new home.</p>
+          </aside>
+        </div>
+      </section>
     </main>
-    <div id="site-footer"></div>
-    <script src="js/nav.js" defer></script>
-    <script src="js/footer.js" defer></script>
+    <footer>
+        <div class="footer">
+            <div class="row footer-badge">
+                <img src="assets/images/NoBG_SSH_Logo_badge.png" alt="Stuff Happens Hauling Logo Badge" class="footer-logo">
+            </div>
+            <div class="row">
+                <a href="https://www.facebook.com/share/1CzSFy6PX9/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Visit our Facebook page">Facebook</a>
+                <a href="https://www.instagram.com/stuffhappenshauling/" target="_blank" rel="noopener noreferrer" aria-label="Visit our Instagram profile">Instagram</a>
+            </div>
+            <div class="row">
+                <ul>
+                    <li><a href="#contact">Contact Us</a></li>
+                    <li><a href="#home">Back to top</a></li>
+                    <!--<li><a href="#"> Our Services</a></li> -->
+                   <!-- <li><a href="#"> Privacy Policy</a></li> -->
+                    <!-- <li><a href="#"> Terms of Service</a></li> -->
+                </ul>
+            </div>
+            <div class="row">
+                <p>&copy; 2026 Stuff Happens Hauling LLC. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+    <script src="js/emailjs-contact-imgbb.js" defer></script>
   </body>
 </html>
