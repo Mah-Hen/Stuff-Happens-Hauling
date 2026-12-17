@@ -826,3 +826,67 @@ form button[type="submit"]:disabled {
   .main_title { font-size: 40px; line-height: 48px; }
   main { padding: var(--spacing-xl) 0; }
 }
+
+/* One-page navigation: leave room above targets for the sticky header. */
+#main, #home, #services, #about, #contact {
+  scroll-margin-top: 84px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.one-page-header) {
+    scroll-behavior: smooth;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 8px 12px;
+  background: white;
+  transform: translateY(-150%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+@media (max-width: 540px) {
+  header.one-page-header .nav {
+    min-height: 0;
+    max-height: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: calc(100% - 16px);
+  }
+
+  .one-page-header .logo {
+    height: 34px;
+  }
+
+  header.one-page-header .nav ul {
+    justify-content: center;
+    gap: 2px 8px;
+  }
+
+  #main, #home, #services, #about, #contact {
+    scroll-margin-top: 104px;
+  }
+}
+
+@media (min-width: 541px) and (max-width: 768px) {
+  header.one-page-header .nav {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+#contact .contact-layout > * {
+  min-width: 0;
+}
+
+#contact a[href^="mailto:"] {
+  overflow-wrap: anywhere;
+}
