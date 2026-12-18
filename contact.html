@@ -22,44 +22,46 @@
       <p class="small">Choose a topic and send us a message — we respond quickly.</p>
       <div class="contact-layout">
         <section class="card">
-          <form id="contact-form">
+          <form id="contact-form" method="post">
             <h2>Contact Us</h2>
-            <label for="name">Name:</label>
-            <input type="text" id="name" name="name" placeholder="Your full name" required />
+            <p id="form-status" aria-live="polite">If the form is unavailable, <a href="mailto:info@stuffhappenshauling.com">email us directly</a>.</p>
+            <fieldset id="contact-fields" disabled style="border: 0; margin: 0; padding: 0; min-width: 0;">
+              <label for="name">Name:</label>
+              <input type="text" id="name" name="name" placeholder="Your full name" required />
 
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email" placeholder="Your email address" required />
-            <label for="phone">Phone (optional):</label>
-            <input type="tel" id="phone" name="phone" placeholder="(123) 456-7890" />
+              <label for="email">Email:</label>
+              <input type="email" id="email" name="email" placeholder="Your email address" required />
+              <label for="phone">Phone (optional):</label>
+              <input type="tel" id="phone" name="phone" placeholder="(123) 456-7890" />
 
-            <label> Topic:</label>
-            <select name="topic" id="topic" required>
-              <option value="quote">Get a Quote</option>
-              <option value="general">General Inquiry</option>
-              <option value="billing">Billing</option>
-            </select>
+              <label> Topic:</label>
+              <select name="topic" id="topic" required>
+                <option value="quote">Get a Quote</option>
+                <option value="general">General Inquiry</option>
+                <option value="billing">Billing</option>
+              </select>
 
-            <label for="message">Message:</label>
-            <textarea id="message" name="message" placeholder="Please describe the service you need. Include details like location, type of items, quantity, and any time constraints. The more details you provide, the more accurate our quote will be!"></textarea>
+              <label for="message">Message:</label>
+              <textarea id="message" name="message" placeholder="Please describe the service you need. Include details like location, type of items, quantity, and any time constraints. The more details you provide, the more accurate our quote will be!"></textarea>
 
-            <label for="photos">Photos (optional):</label>
-            <input type="file" id="photos" name="photos" accept="image/*" multiple />
-            <p class="file-upload-note">Add photos to help us provide a more accurate quote (max 5 images, 10MB total)</p>
+              <label for="photos">Photos (optional):</label>
+              <input type="file" id="photos" name="photos" accept="image/*" multiple />
+              <p class="file-upload-note">Add photos to help us provide a more accurate quote (max 5 images, 10MB total)</p>
 
-            <!-- These get filled by JS -->
-            <input type="hidden" name="_subject" id="subjectField" />
-            <!-- <input type="hidden" name="_replyto" id="replyToField"> -->
+              <!-- These get filled by JS -->
+              <input type="hidden" name="_subject" id="subjectField" />
+              <!-- <input type="hidden" name="_replyto" id="replyToField"> -->
 
-            <!-- Honeypot -->
-            <input
-              type="text"
-              name="_gotcha"
-              style="display: none"
-              tabindex="-1"
-              autocomplete="off"
-            />
-            <button class="btn btn-primary" type="submit">Send</button>
-            <p id="form-status" aria-live="polite"></p>
+              <!-- Honeypot -->
+              <input
+                type="text"
+                name="_gotcha"
+                style="display: none"
+                tabindex="-1"
+                autocomplete="off"
+              />
+              <button class="btn btn-primary" type="submit">Send</button>
+            </fieldset>
           </form>
         </section>
         
@@ -77,7 +79,6 @@
     <div id="site-footer"></div>
     <script src="js/header.js" defer></script>
     <script src="js/emailjs-contact-imgbb.js" defer></script>
-    <script src="js/main.js" defer></script>
     <script src="js/footer.js" defer></script>
   </body>
 </html>

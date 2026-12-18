@@ -16,11 +16,19 @@
     const IMGBB_API_KEY = 'bdd438d36a769f1cbe997ead57064854';
     // ==================================
 
-    // Initialize EmailJS
-    emailjs.init(EMAIL_CONFIG.publicKey);
-
     const form = document.getElementById('contact-form');
+    const fields = document.getElementById('contact-fields');
     const statusElement = document.getElementById('form-status');
+    if (!form || !fields || !statusElement) return;
+
+    const sdk = window.emailjs;
+    if (typeof sdk?.init !== 'function' || typeof sdk?.send !== 'function') return;
+    try {
+        sdk.init(EMAIL_CONFIG.publicKey);
+    } catch (error) {
+        console.error('Unable to initialize contact form:', error);
+        return;
+    }
     const submitButton = form.querySelector('button[type="submit"]');
 
     // Helper function to show status messages
@@ -106,14 +114,14 @@
 
             // Send email via EmailJS
             showStatus('Sending email...', 'info');
-            const response = await emailjs.send(
+            const response = await sdk.send(
                 EMAIL_CONFIG.serviceID,
                 EMAIL_CONFIG.templateID,
                 templateParams
             );
 
             // Success!
-            if (response.status === 200) {
+            if (response?.status === 200) {
                 showStatus('✓ Message sent successfully! We\'ll get back to you soon.', 'success');
                 form.reset();
                 
@@ -121,16 +129,16 @@
                 setTimeout(() => {
                     showStatus('');
                 }, 5000);
+            } else {
+                showStatus('Failed to send message. Please try again or email us directly.', 'error');
             }
 
         } catch (error) {
             console.error('Error:', error);
             
             // Show error message
-            if (error.message.includes('upload')) {
+            if (typeof error?.message === 'string' && error.message.includes('upload')) {
                 showStatus('Image upload failed. Please try smaller images or email us directly.', 'error');
-            } else if (error.text) {
-                showStatus(`Error: ${error.text}. Please try again or email us directly.`, 'error');
             } else {
                 showStatus('Failed to send message. Please try again or email us directly.', 'error');
             }
@@ -146,4 +154,7 @@
             showStatus('');
         }
     });
+
+    fields.disabled = false;
+    showStatus('');
 })();
