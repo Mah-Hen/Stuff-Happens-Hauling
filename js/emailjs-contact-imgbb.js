@@ -34,8 +34,8 @@
     // Helper function to show status messages
     function showStatus(message, type = 'info') {
         statusElement.textContent = message;
-        statusElement.style.color = type === 'error' ? '#ef4444' : 
-                                     type === 'success' ? '#10b981' : '#8a8f98';
+        statusElement.style.color = type === 'error' ? 'var(--status-error, #ef4444)' : 
+                                     type === 'success' ? 'var(--status-success, #10b981)' : 'var(--status-info, #8a8f98)';
     }
 
     // Upload image to ImgBB
