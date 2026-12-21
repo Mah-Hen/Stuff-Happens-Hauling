@@ -890,3 +890,95 @@ form button[type="submit"]:disabled {
 #contact a[href^="mailto:"] {
   overflow-wrap: anywhere;
 }
+
+/* Follow the visitor's operating-system appearance preference. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg-primary: #101820;
+    --bg-secondary: #18232D;
+    --bg-tertiary: #202D38;
+    --primary: #91C4E6;
+    --primary-hover: #B9DDF3;
+    --primary-muted: #80B5D8;
+    --accent: #A7D5F2;
+    --accent-secondary: #A9B8C5;
+    --accent-warm: #D9B984;
+    --text-primary: #F4F6F7;
+    --text-secondary: #DBE2E8;
+    --text-muted: #A9B8C5;
+    --border-subtle: #354656;
+    --border-medium: #637B90;
+    --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.28);
+    --shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.36);
+    --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --button-text: #101D29;
+    --status-error: #FFA4A4;
+    --status-success: #79E4B9;
+    --status-info: var(--text-muted);
+  }
+
+  header {
+    background: rgba(16, 24, 32, 0.98);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* These transparent brand assets were designed for light backgrounds. */
+  header .nav > a:first-child {
+    background: #F7F7F3;
+  }
+
+  .footer-logo,
+  .trust-bar__icon {
+    background: #F7F7F3;
+    border-radius: 6px;
+  }
+
+  header .nav ul a:hover,
+  .btn-secondary:hover {
+    background: rgba(145, 196, 230, 0.14);
+  }
+
+  .btn-primary,
+  .btn-primary:hover,
+  form button[type="submit"] {
+    color: var(--button-text);
+  }
+
+  :focus-visible {
+    outline-color: var(--primary-hover);
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline-color: var(--primary-hover);
+    background: var(--bg-secondary);
+  }
+
+  input::placeholder, textarea::placeholder {
+    opacity: 1;
+  }
+
+  .final-cta {
+    background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary));
+  }
+
+  .callout {
+    background: linear-gradient(135deg, #202F3B, var(--bg-secondary));
+    border-color: var(--border-medium);
+  }
+
+  .callout__icon {
+    background: rgba(145, 196, 230, 0.14);
+  }
+
+  .skip-link {
+    background: var(--bg-tertiary);
+    color: var(--accent);
+    border-radius: 6px;
+  }
+
+  .contact-layout a[href^="mailto:"] {
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+  }
+}
